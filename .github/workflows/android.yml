@@ -31,7 +31,14 @@ jobs:
           cd app_pojavlauncher/libs
           wget https://github.com/PojavLauncherTeam/LTW/releases/latest/download/ltw-release.aar
           
-
+      - name: Get MobileGlues
+        run: |
+          mkdir -p app_pojavlauncher/src/main/jniLibs/arm64-v8a
+          URL=$(curl -s "https://api.""https://github.com" | grep "browser_download_url.*\.apk" | cut -d '"' -f 4 | head -n 1)
+          wget -O mg.apk "$URL"
+          unzip -j mg.apk "lib/arm64-v8a/libmobileglues.so" -d app_pojavlauncher/src/main/jniLibs/arm64-v8a/
+          rm mg.apk
+          
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.11"
