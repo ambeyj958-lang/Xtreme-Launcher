@@ -29,7 +29,8 @@ jobs:
         run: |
           apt update && apt install wget
           cd app_pojavlauncher/libs
-          wget https://github.com
+          wget https://github.com/PojavLauncherTeam/LTW/releases/latest/download/ltw-release.aar
+          
 
       - uses: gradle/actions/setup-gradle@v4
         with:
