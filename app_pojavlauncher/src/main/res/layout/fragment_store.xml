@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://android.com"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#CC0D1117"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <EditText
+            android:id="@+id/store_search_input"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:hint="Search Mods, Shaders, Resource Packs..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#8B949E"
+            android:background="#161B22"
+            android:paddingHorizontal="12dp"
+            android:singleLine="true"
+            android:imeOptions="actionSearch" />
+
+        <Button
+            android:id="@+id/store_search_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="Search"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#238636"
+            android:layout_marginStart="8dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/tab_mods"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Mods"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1F6FEB" />
+
+        <Button
+            android:id="@+id/tab_shaders"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Shaders"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#30363D"
+            android:layout_marginHorizontal="6dp" />
+
+        <Button
+            android:id="@+id/tab_resourcepacks"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="Resource Packs"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#30363D" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/store_status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Loading popular items..."
+        android:textColor="#58A6FF"
+        android:textSize="13sp"
+        android:layout_marginBottom="6dp" />
+
+    <ListView
+        android:id="@+id/store_list_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#30363D"
+        android:dividerHeight="1dp" />
+
+</LinearLayout>
