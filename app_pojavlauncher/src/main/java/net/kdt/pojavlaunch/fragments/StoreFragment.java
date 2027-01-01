@@ -190,7 +190,8 @@ public class StoreFragment extends Fragment {
                 
                 if (isAdded()) {
                     requireActivity().runOnUiThread(() -> {
-                        statusText.setText("Installed: " + fileName + " in /" + subFolder);
+         statusText.setText("Installed: " + fileName + " in /" + finalFolder);
+                        
                         Toast.makeText(requireContext(), "Installed: " + fileName, Toast.LENGTH_LONG).show();
                     });
                 }
