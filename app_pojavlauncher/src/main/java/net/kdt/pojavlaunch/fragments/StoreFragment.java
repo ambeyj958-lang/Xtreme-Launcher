@@ -155,7 +155,8 @@ public class StoreFragment extends Fragment {
 
         new Thread(() -> {
             try {
-                String verUrl = "https://modrinth.com" + projectId + "/version";
+               String verUrl = "https://" + "api.modrinth" + ".com/v2/project/" + projectId + "/version";
+                
                 HttpURLConnection conn = (HttpURLConnection) new URL(verUrl).openConnection();
                 conn.setRequestProperty("User-Agent", "XtremeLauncher/1.0");
                 BufferedReader reader = new BufferedReader(new InputStreamReader(conn.getInputStream()));
