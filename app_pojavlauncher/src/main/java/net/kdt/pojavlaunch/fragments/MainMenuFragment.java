@@ -37,6 +37,29 @@ public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
 
     private mcVersionSpinner mVersionSpinner;
+        private final ActivityResultLauncher<String> mSkinPicker = registerForActivityResult(
+        new ActivityResultContracts.GetContent(),
+        uri -> {
+            if (uri != null) {
+                try {
+                    File skinsDir = new File(getCurrentProfileDirectory(), "skins");
+                    if (!skinsDir.exists()) skinsDir.mkdirs();
+                    String playerName = LauncherPreferences.DEFAULT_PREF.getString("user_name", "Player");
+                    File destFile = new File(skinsDir, playerName + ".png");
+                    try (InputStream in = requireContext().getContentResolver().openInputStream(uri);
+                         FileOutputStream out = new FileOutputStream(destFile)) {
+                        byte[] buf = new byte[4096];
+                        int len;
+                        while ((len = in.read(buf)) > 0) out.write(buf, 0, len);
+                    }
+                    Toast.makeText(requireContext(), "Skin Imported: " + destFile.getName(), Toast.LENGTH_LONG).show();
+                } catch (Exception e) {
+                    Toast.makeText(requireContext(), "Failed to import skin!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
+    );
+
 
     public MainMenuFragment(){
         super(R.layout.fragment_launcher);
