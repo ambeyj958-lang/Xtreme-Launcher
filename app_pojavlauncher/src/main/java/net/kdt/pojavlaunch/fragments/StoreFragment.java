@@ -186,7 +186,8 @@ public class StoreFragment extends Fragment {
                     int len;
                     while ((len = in.read(buf)) > 0) out.write(buf, 0, len);
                 }
-
+                final String finalFolder = subFolder;
+                
                 if (isAdded()) {
                     requireActivity().runOnUiThread(() -> {
                         statusText.setText("Installed: " + fileName + " in /" + subFolder);
