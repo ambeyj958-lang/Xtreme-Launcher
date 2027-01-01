@@ -34,7 +34,8 @@ jobs:
       - name: Get MobileGlues
         run: |
           mkdir -p app_pojavlauncher/src/main/jniLibs/arm64-v8a
-                 URL=$(curl -s "https://github.com" | grep "browser_download_url.*\.apk" | cut -d '"' -f 4 | head -n 1)
+                           URL=$(curl -s "https://api.github." "com/repos/MobileGL-Dev/MobileGlues-release/releases/latest" | grep "browser_download_url.*\.apk" | cut -d '"' -f 4 | head -n 1)
+          
           
           wget -O mg.apk "$URL"
           unzip -j mg.apk "lib/arm64-v8a/libmobileglues.so" -d app_pojavlauncher/src/main/jniLibs/arm64-v8a/
