@@ -107,7 +107,9 @@ public class StoreFragment extends Fragment {
             try {
                 String encodedQuery = URLEncoder.encode(query, "UTF-8");
                 String facets = URLEncoder.encode("[[\"project_type:" + currentType + "\"]]", "UTF-8");
-                String apiUrl = "https://modrinth.com" + encodedQuery + "&facets=" + facets + "&limit=25";
+              String apiUrl = "https://" + "api.modrinth" + ".com/v2/search?query=" + encodedQuery + "&facets=" + facets + "&limit=25";
+                
+                
 
                 HttpURLConnection conn = (HttpURLConnection) new URL(apiUrl).openConnection();
                 conn.setRequestProperty("User-Agent", "XtremeLauncher/1.0");
